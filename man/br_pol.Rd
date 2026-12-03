@@ -21,4 +21,3 @@ Fetches proportion of women with that first name in brazilian politician data.
 br_pol(names="Antonio")
 
 }
-

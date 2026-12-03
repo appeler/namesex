@@ -13,6 +13,5 @@ gen_features(names = NULL)
 matrix that is used in our basic ML classification model. May be have more columns than the fit model. Make sure to only keep columns found in the model.
 }
 \description{
-Do not use this unless you know exactly what it does. Use the prediction functions instead. Generates features and appropriate data matrix to be used in prediction using existing models. Ignores accents for now.
+Count first letters, last letters, individual letters and adjacent pairs after normalizing each name.
 }
-

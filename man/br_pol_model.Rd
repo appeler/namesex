@@ -2,25 +2,21 @@
 % Please edit documentation in R/br_pol_model.R
 \name{br_pol_model}
 \alias{br_pol_model}
-\title{Get Sex of Person Based on Model Trained on Brazilian Politicians}
+\title{Estimate the female share among Brazilian candidates with a given first name}
 \usage{
 br_pol_model(names = NULL)
 }
 \arguments{
-\item{names}{vector of names}
+\item{names}{vector of first names}
 }
 \value{
-data.frame with original list and proportion women with that name
+A data frame with normalized names and estimated female shares.
+  Missing and blank names receive NA.
 }
 \description{
-Get predicted sex of a Portuguese name based on a model trained on a dataset
-of brazilian politicians. This model uses character counts, first and last
-characters, and bigrams. Note the predictions favor men as most of the
-database of politician's are men. With weak prediction the model favors
-just guessing male.
+Uses first and last letters, letter counts and adjacent letter pairs.
+The reference population is Brazilian election candidates from 1998 to 2014.
 }
 \examples{
-br_pol_model(names="Antonio")
-
+br_pol_model(c("Maria", "Antonio"))
 }
-

@@ -7,9 +7,9 @@
 ngram(xs, n = 2)
 }
 \arguments{
-\item{n}{'n'-grams to generate}
+\item{xs}{string to be chunked}
 
-\item{string}{string to be chunked}
+\item{n}{'n'-grams to generate}
 }
 \value{
 character vector of all ngrans
@@ -17,4 +17,3 @@ character vector of all ngrans
 \description{
 Generates ngrams of characters
 }
-

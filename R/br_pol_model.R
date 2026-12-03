@@ -1,34 +1,21 @@
-#' Get Sex of Person Based on Model Trained on Brazilian Politicians
+#' Estimate the female share among Brazilian candidates with a given first name
 #'
-#' Get predicted sex of a Portuguese name based on a model trained on a dataset
-#' of brazilian politicians. This model uses character counts, first and last
-#' characters, and bigrams. Note the predictions favor men as most of the
-#' database of politician's are men. With weak prediction the model favors
-#' just guessing male.
-#'
-#' @param names vector of names
-#' 
-#' @return data.frame with original list and proportion women with that name
+#' Uses first and last letters, letter counts and adjacent letter pairs.
+#' The reference population is Brazilian election candidates from 1998 to 2014.
+#' @param names vector of first names
+#' @return A data frame with normalized names and estimated female shares.
+#'   Missing and blank names receive NA.
 #' @export
-#' @examples 
-#' br_pol_model(names="Antonio")
-#' 
+#' @examples
+#' br_pol_model(c("Maria", "Antonio"))
 br_pol_model <- function(names = NULL) {
-  library(glmnet)
-  data("brazil_lasso_model", envir = environment())
-  
-  c_names <- clean_names(names)
-  
-  newX <- gen_features(c_names)
-
-  datX <- matrix(0, nrow = length(c_names), ncol = nrow(brazil_lasso_model$beta),
-                 dimnames = list(NULL, brazil_lasso_model$beta@Dimnames[[1]]))
-  datX[, intersect(colnames(newX), colnames(datX))] <- newX[, intersect(colnames(newX), colnames(datX))]               
-
-  # Initialize results df
-  name_sex <- data.frame(names = c_names, pr_women=NA)
-  
-  name_sex$pr_women <- unname(1 - predict(brazil_lasso_model, datX, type = "response"))
-  
-  name_sex
+  names <- clean_names(names)
+  valid <- !is.na(names) & nzchar(names)
+  probability <- rep(NA_real_, length(names))
+  if (any(valid)) {
+    model <- namesex::brazil_lasso_model
+    x <- spelling_matrix(names[valid], rownames(model$beta))
+    probability[valid] <- as.numeric(stats::predict(model, x, type = "response"))
+  }
+  data.frame(names = names, pr_women = probability, stringsAsFactors = FALSE)
 }

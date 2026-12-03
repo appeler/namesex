@@ -1,11 +1,6 @@
-## This file contains helper functions used throughout the package
-## Functions:
-##           gen_features
-##           ngrams
-
 #' Generate Features for ML model of classification
 #'
-#' Do not use this unless you know exactly what it does. Use the prediction functions instead. Generates features and appropriate data matrix to be used in prediction using existing models. Ignores accents for now.
+#' Count first letters, last letters, individual letters and adjacent pairs after normalizing each name.
 #'
 #' @param names vector of names
 #' 
@@ -13,60 +8,44 @@
 #' @export
 #' 
 
-gen_features <- function(names=NULL) {
-  
-  library(dummies)
-  
-  # Nuke leading and trailing spaces, upper case and accents
-  c_names  <- clean_names(names)
-  
-  # Get first and last letters
-  letterDf <- data.frame(last_letter = rep(NA, length(c_names)))
-  letterDf$last_letter <- substr(c_names, nchar(c_names), nchar(c_names)) 
-  letterDf$first_letter <- substr(c_names, 1, 1)
-  
-  # Create dummy variables for letters
-  letterDf <- dummy.data.frame(letterDf,
-                               c("last_letter", "first_letter"),
-                               omit.constants = F)
-
-  # Get ngrams
-  # First all individual letters
-  # Get letters by name as a list
-  letters <- lapply(c_names, function(x) ngram(x, 1))
-  # Get all letters found in all names
-  letterList <- unique(unlist(letters, use.names = F, recursive = F))
-  # Create empty character-name matrix
-  letterMat <- matrix(0, ncol = length(letterList), nrow = length(letters),
-                      dimnames = list(NULL,
-                                      c(letterList)))
-  
-  # Repeate for bigrams
-  bigrams <- lapply(c_names, function(x) ngram(x, 2))
-  bigramList <- unique(unlist(bigrams, use.names = F, recursive = F))
-  bigramMat <- matrix(0, ncol = length(bigramList), nrow = length(bigrams),
-                      dimnames = list(NULL,
-                                      c(bigramList)))
-
-  # fill out uni and bigrams
-  for(i in 1:length(bigrams)) {
-    # get characters/bigrams and counts of their appearance
-    gramTab <- table(bigrams[[i]])
-    letterTab <- table(letters[[i]])
-    
-    letterMat[i, names(letterTab)] <- letterTab
-    bigramMat[i, names(gramTab)] <- gramTab 
-  }
-
-  # Design matrix is first and last letters, counts of any letter, and bigrams
-  X <- as.matrix(cbind(letterDf, letterMat, bigramMat))
-  
-  return(X)
+gen_features <- function(names = NULL) {
+  x <- as.matrix(spelling_matrix(clean_names(names)))
+  if (!ncol(x)) return(x)
+  labels <- colnames(x)
+  # Keep the public matrix layout: position indicators, letters, then pairs.
+  layout <- c(sort(labels[startsWith(labels, "last_letter")]),
+             sort(labels[startsWith(labels, "first_letter")]),
+             labels[nchar(labels) == 1L], labels[nchar(labels) == 2L])
+  x <- x[, layout, drop = FALSE]
+  rownames(x) <- as.character(seq_len(nrow(x)))
+  x
 }
 
-#' Remove Whitespace, Accents, Uppercase
+# Repeated sparse-matrix indices add up to the count of a letter or bigram.
+# Passing the fitted vocabulary keeps prediction columns in training order.
+spelling_matrix <- function(names, vocabulary = NULL) {
+  letters <- strsplit(names, "", fixed = TRUE)
+  tokens <- lapply(letters, function(chars) {
+    n <- length(chars)
+    if (n == 0L || anyNA(chars)) return(character())
+    pairs <- if (n > 1L) paste0(chars[-n], chars[-1L])
+    c(paste0("last_letter", chars[n]), paste0("first_letter", chars[1L]),
+      chars, pairs)
+  })
+  terms <- unlist(tokens, use.names = FALSE)
+  if (is.null(vocabulary)) vocabulary <- unique(terms)
+  rows <- rep(seq_along(names), lengths(tokens))
+  columns <- match(terms, vocabulary)
+  keep <- !is.na(columns)
+  Matrix::sparseMatrix(i = rows[keep], j = columns[keep], x = 1,
+                       dims = c(length(names), length(vocabulary)),
+                       dimnames = list(NULL, vocabulary))
+}
+
+#' Trim whitespace, lowercase names and optionally remove accents
 #'
 #' @param names vector of names
+#' @param encoding target encoding, or NULL to retain accents
 #' 
 #' @return vector of cleaned names
 #' @export
@@ -74,9 +53,11 @@ gen_features <- function(names=NULL) {
 clean_names <- function(names=NULL,
                         encoding="ASCII//TRANSLIT"){
   
-  c_names <- tolower(gsub("^ *| *$", "", names))
+  c_names <- tolower(trimws(as.character(names)))
   
-  if(!is.null(encoding)) {
+  if (identical(encoding, "ASCII//TRANSLIT")) {
+    c_names <- stringi::stri_trans_general(c_names, "Latin-ASCII")
+  } else if (!is.null(encoding)) {
     c_names <- iconv(c_names, to = encoding)
   }
   
@@ -85,7 +66,7 @@ clean_names <- function(names=NULL,
 
 #' Generates ngrams of characters
 #' 
-#' @param string string to be chunked
+#' @param xs string to be chunked
 #' @param n 'n'-grams to generate
 #' 
 #' @return character vector of all ngrans

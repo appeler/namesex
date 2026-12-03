@@ -7,8 +7,9 @@ Maintainer: Gaurav Sood <gsood07@gmail.com>
 Description: Predict sex of person based on first name.
 Depends:
     R (>= 3.2.5)
-Remotes: soodoku/namesexdata
-License: GPL v3 + file LICENSE
+Imports: glmnet, Matrix, namesexdata, stringi
+Remotes: appeler/namesexdata
+License: GPL-3 + file LICENSE
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 5.0.1
+Config/roxygen2/version: 8.0.0

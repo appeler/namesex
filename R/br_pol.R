@@ -13,8 +13,7 @@
 
 br_pol <- function(names=NULL, matchAccent = TRUE) {
   
-  # Load brazilian data
-  data("brazilian_pols", package = "namesexdata", envir = environment())
+  brazilian_pols <- namesexdata::brazilian_pols
   
 	# Nuke leading and trailing spaces and upper case
 	c_names  <- clean_names(names, encoding = NULL)

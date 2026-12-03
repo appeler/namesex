@@ -2,17 +2,18 @@
 % Please edit documentation in R/helper.R
 \name{clean_names}
 \alias{clean_names}
-\title{Remove Whitespace, Accents, Uppercase}
+\title{Trim whitespace, lowercase names and optionally remove accents}
 \usage{
 clean_names(names = NULL, encoding = "ASCII//TRANSLIT")
 }
 \arguments{
 \item{names}{vector of names}
+
+\item{encoding}{target encoding, or NULL to retain accents}
 }
 \value{
 vector of cleaned names
 }
 \description{
-Remove Whitespace, Accents, Uppercase
+Trim whitespace, lowercase names and optionally remove accents
 }
-

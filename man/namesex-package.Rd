@@ -2,18 +2,14 @@
 % Please edit documentation in R/namesex.R
 \docType{package}
 \name{namesex-package}
-\alias{namesex}
 \alias{namesex-package}
-\title{namesex: Predict sex of person based on first name}
+\alias{namesex}
+\title{First-name patterns in Brazilian election candidate records}
 \description{
-Predict sex of the person based on the first name. The package currently
-supports Indian and Brazilian names. Package supports three ways of learning the sex of the 
-person: raw data of brazilian and indian politicians, and one ML model based off 
-the name data.
-
-To learn how to use namesex, see this vignette: \url{vignettes/namesex.html}.
+Look up the recorded female share for a first name with
+\code{\link{br_pol}}, or estimate it from spelling with
+\code{\link{br_pol_model}}.
 }
 \author{
 Gaurav Sood and Luke Sonnet
 }
-

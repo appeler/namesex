@@ -4,3 +4,4 @@
 ^\.Rproj\.user$
 ^.*\dev\$
 ^data-raw$
+^\.github$
