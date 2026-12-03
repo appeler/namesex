@@ -19,3 +19,17 @@ devtools::install_github("appeler/namesex")
 ### License
 
 Scripts are released under the [MIT License](https://opensource.org/licenses/MIT).
+
+<!-- adjacent:start -->
+
+## 🔗 Adjacent Repositories
+
+- [appeler/graphic_names](https://github.com/appeler/graphic_names) — Infer the gender of person with a particular first name using Google image search and Clarifai
+- [appeler/public_employee_diversity](https://github.com/appeler/public_employee_diversity) — Imputing the race of public employees using ethnicolr
+- [appeler/ethnicolor](https://github.com/appeler/ethnicolor) — Race and Ethnicity based on name using data from census, voter reg. files, etc.
+- [appeler/namesexdata](https://github.com/appeler/namesexdata) — Data on international first names and sex of people with that name
+- [appeler/naamkaran](https://github.com/appeler/naamkaran) — generative model for names
+
+_Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
+
+<!-- adjacent:end -->
