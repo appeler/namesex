@@ -2,22 +2,23 @@
 % Please edit documentation in R/br_pol.R
 \name{br_pol}
 \alias{br_pol}
-\title{Get Sex of Person Based on First Name Using Brazilian Politician Data}
+\title{Look up the recorded female share by Brazilian first name}
 \usage{
 br_pol(names = NULL, matchAccent = TRUE)
 }
 \arguments{
-\item{names}{vector of names}
+\item{names}{Character vector of first names.}
 
-\item{matchAccent}{boolean for whether to match accent. Not matching on accent may be slower.}
+\item{matchAccent}{If TRUE, match accented spellings separately. If FALSE,
+use counts pooled across spellings that differ only in accents.}
 }
 \value{
-data.frame with original list and proportion women with that name
+A data frame with normalized names and the female share among
+  candidate records with known sex. Unmatched names receive NA.
 }
 \description{
-Fetches proportion of women with that first name in brazilian politician data.
+Look up the recorded female share by Brazilian first name
 }
 \examples{
-br_pol(names="Antonio")
-
+br_pol(c("Maria", "Antonio"))
 }

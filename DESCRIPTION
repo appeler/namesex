@@ -1,15 +1,20 @@
 Package: namesex
-Title: namesex: Predict sex of person based on first name 
-Version: 0.1
-Authors@R: c(person("Gaurav", "Sood", email = "gsood07@gmail.com", role = c("aut", "cre")),
-			 person("Luke", "Sonnet", email = "luke.sonnet@gmail.com", role = c("aut")))
-Maintainer: Gaurav Sood <gsood07@gmail.com>
-Description: Predict sex of person based on first name.
-Depends:
-    R (>= 3.2.5)
-Imports: glmnet, Matrix, namesexdata, stringi
+Title: First-Name Patterns in Brazilian Election Candidate Records
+Version: 0.1.0.9000
+Authors@R: c(
+    person("Gaurav", "Sood", email = "gsood07@gmail.com", role = c("aut", "cre")),
+    person("Luke", "Sonnet", role = "aut"))
+Description: Look up the recorded female share for first names in Brazilian
+    election candidate records from 1998 through 2014, or estimate that
+    share from spelling using a binomial lasso.
+Depends: R (>= 3.2.5)
+Imports: glmnet, Matrix, namesexdata, rlang, stringi
+Suggests: testthat (>= 3.0.0)
 Remotes: appeler/namesexdata
 License: GPL-3 + file LICENSE
+URL: https://github.com/appeler/namesex
+BugReports: https://github.com/appeler/namesex/issues
 Encoding: UTF-8
 LazyData: true
+Config/testthat/edition: 3
 Config/roxygen2/version: 8.0.0

@@ -1,0 +1,11 @@
+name: test-coverage
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  coverage:
+    uses: gojiplus/r-canon/.github/workflows/reusable-coverage.yml@v2

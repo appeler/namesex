@@ -6,9 +6,8 @@
 #' @name namesex-package
 #' @aliases namesex
 #' @import glmnet
-#' @docType package
 #' @author Gaurav Sood and Luke Sonnet
-NULL
+"_PACKAGE"
 
 #' Brazilian candidate first-name spelling model
 #'

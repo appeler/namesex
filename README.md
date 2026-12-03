@@ -1,11 +1,16 @@
-## Name Sex
+# namesex
 
-Are men covered more often in business news than women? To answer the question and questions like these using text corpora, we need a way to infer gender based on the (first) name. In the US, one can easily infer the gender based on the first name using the data made available by the SSA and the Census. No such comparable data, however, exists for many other countries (and languages). 
+Estimate the share of Brazilian election candidate records coded female for a
+given first name. The reference data cover general and municipal elections
+from 1998 to 2014. Use the lookup when the name appears in the data. Use the
+spelling model to estimate a share for a name absent from the table.
 
-With that a few caveats and notes:   
-1. The gender distribution of a name changes over time, and by country.   
-2. Some information about the gender associated with a name in countries (languages) where we don't have data may be recovered from SSA and Census data in US, and similar such data from other countries by exploiting the fact that these countries attract immigrants from various countries. For instance, one can infer gender of the name 'Gaurav' via [https://api.genderize.io/?name=gaurav](https://api.genderize.io/?name=gaurav).   
-3. Other ways of getting gender of a name: see [clarifai gender](https://github.com/soodoku/clarifai_gender) that pairs Google Image search with AI to provide gender of a name. 
+```r
+install.packages("pak")
+pak::pak("appeler/namesex")
+namesex::br_pol(c("Maria", "Antonio"))
+namesex::br_pol_model(c("Maria", "Antonio"))
+```
 
 ### Brazilian candidate model
 
@@ -24,19 +29,6 @@ the mean squared probability error per candidate fell from 0.0831 with the
 old target to 0.0446 with the corrected target. The mean corrected estimate
 was 24.5%, compared with 17.4% recorded. The packaged model uses all names
 after evaluation.
-
-### Installation
-
-To get the current development version from GitHub:
-
-```r
-# install.packages("devtools")
-devtools::install_github("appeler/namesex")
-```
-
-### License
-
-Scripts are released under the [MIT License](https://opensource.org/licenses/MIT).
 
 <!-- adjacent:start -->
 

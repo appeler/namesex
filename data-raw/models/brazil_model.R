@@ -6,10 +6,14 @@ data("brazilian_pols", package = "namesexdata")
 records <- brazilian_pols[brazilian_pols$total_found > 0, ]
 stopifnot(all(records$male + records$female == records$total_found))
 Sys.setlocale("LC_COLLATE", "C")
-counts <- aggregate(records[c("male", "female")],
-                    list(name = clean_names(records$first_name)), sum)
-stopifnot(sum(counts$male + counts$female) == sum(records$total_found),
-          all(nzchar(counts$name)))
+counts <- aggregate(
+  records[c("male", "female")],
+  list(name = clean_names(records$first_name)), sum
+)
+stopifnot(
+  sum(counts$male + counts$female) == sum(records$total_found),
+  all(nzchar(counts$name))
+)
 
 x <- spelling_matrix(counts$name)
 # glmnet predicts the second column. Counts already weight each candidate once.
@@ -21,8 +25,10 @@ features_for <- function(train) {
 }
 
 fit_model <- function(features, outcome, fold) {
-  cv <- cv.glmnet(features, outcome, family = "binomial", foldid = fold,
-                  nlambda = 20)
+  cv <- cv.glmnet(features, outcome,
+    family = "binomial", foldid = fold,
+    nlambda = 20
+  )
   glmnet(features, outcome, family = "binomial", lambda = cv$lambda.min)
 }
 
@@ -44,10 +50,12 @@ brier <- function(p) {
   sum(y[test, "female"] * (1 - p)^2 + y[test, "male"] * p^2) / sum(y[test, ])
 }
 cat("Held-out names:", length(test), "candidate records:", sum(y[test, ]), "\n")
-print(c(observed_female_share = sum(y[test, "female"]) / sum(y[test, ]),
-        old_mean = weighted.mean(old, rowSums(y[test, ])),
-        corrected_mean = weighted.mean(corrected, rowSums(y[test, ])),
-        old_brier = brier(old), corrected_brier = brier(corrected)))
+print(c(
+  observed_female_share = sum(y[test, "female"]) / sum(y[test, ]),
+  old_mean = weighted.mean(old, rowSums(y[test, ])),
+  corrected_mean = weighted.mean(corrected, rowSums(y[test, ])),
+  old_brier = brier(old), corrected_brier = brier(corrected)
+))
 stopifnot(brier(corrected) < brier(old))
 
 all_rows <- seq_len(nrow(y))

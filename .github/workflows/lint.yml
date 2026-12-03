@@ -1,0 +1,11 @@
+name: lint
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  lint:
+    uses: gojiplus/r-canon/.github/workflows/reusable-lint.yml@v2

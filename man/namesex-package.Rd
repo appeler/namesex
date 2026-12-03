@@ -10,6 +10,14 @@ Look up the recorded female share for a first name with
 \code{\link{br_pol}}, or estimate it from spelling with
 \code{\link{br_pol_model}}.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/appeler/namesex}
+  \item Report bugs at \url{https://github.com/appeler/namesex/issues}
+}
+
+}
 \author{
 Gaurav Sood and Luke Sonnet
 }

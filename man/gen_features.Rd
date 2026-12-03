@@ -10,8 +10,9 @@ gen_features(names = NULL)
 \item{names}{vector of names}
 }
 \value{
-matrix that is used in our basic ML classification model. May be have more columns than the fit model. Make sure to only keep columns found in the model.
+A matrix with one row per name and one column per observed feature.
 }
 \description{
-Count first letters, last letters, individual letters and adjacent pairs after normalizing each name.
+Count first letters, last letters, individual letters and adjacent pairs
+after normalizing each name.
 }
