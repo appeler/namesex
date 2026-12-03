@@ -1,6 +1,6 @@
 Package: namesex
 Title: First-Name Patterns in Brazilian Election Candidate Records
-Version: 0.1.0.9000
+Version: 0.2.0
 Authors@R: c(
     person("Gaurav", "Sood", email = "gsood07@gmail.com", role = c("aut", "cre")),
     person("Luke", "Sonnet", role = "aut"))
@@ -12,7 +12,7 @@ Imports: glmnet, Matrix, namesexdata, rlang, stringi
 Suggests: testthat (>= 3.0.0)
 Remotes: appeler/namesexdata
 License: GPL-3 + file LICENSE
-URL: https://github.com/appeler/namesex
+URL: https://appeler.github.io/namesex/, https://github.com/appeler/namesex
 BugReports: https://github.com/appeler/namesex/issues
 Encoding: UTF-8
 LazyData: true

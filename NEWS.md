@@ -1,4 +1,4 @@
-# namesex (development version)
+# namesex 0.2.0
 
 * `br_pol_model()` fits the male and female candidate counts directly.
   Recompute estimates made with the original spelling model.

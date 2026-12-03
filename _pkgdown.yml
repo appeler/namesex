@@ -1,0 +1,10 @@
+url: https://appeler.github.io/namesex/
+template:
+  bootstrap: 5
+reference:
+- title: Brazilian candidate shares
+  contents: [br_pol, br_pol_model]
+- title: Model and spelling features
+  contents: [brazil_lasso_model, clean_names, gen_features, ngram]
+- title: Package overview
+  contents: namesex-package

@@ -12,6 +12,8 @@ namesex::br_pol(c("Maria", "Antonio"))
 namesex::br_pol_model(c("Maria", "Antonio"))
 ```
 
+The [function reference](https://appeler.github.io/namesex/reference/) gives inputs and return values. The companion [namesexdata source guide](https://appeler.github.io/namesexdata/sources.html) describes the election records and provides counts for Brazil, Sweden, and India.
+
 ### Brazilian candidate model
 
 `br_pol("Maria")` looks up the female share among candidates with that first
