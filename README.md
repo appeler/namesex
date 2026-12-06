@@ -36,11 +36,11 @@ after evaluation.
 
 ## 🔗 Adjacent Repositories
 
-- [appeler/graphic_names](https://github.com/appeler/graphic_names) — Infer the gender of person with a particular first name using Google image search and Clarifai
-- [appeler/public_employee_diversity](https://github.com/appeler/public_employee_diversity) — Imputing the race of public employees using ethnicolr
-- [appeler/ethnicolor](https://github.com/appeler/ethnicolor) — Race and Ethnicity based on name using data from census, voter reg. files, etc.
 - [appeler/namesexdata](https://github.com/appeler/namesexdata) — Data on international first names and sex of people with that name
-- [appeler/naamkaran](https://github.com/appeler/naamkaran) — generative model for names
+- [appeler/naampy](https://github.com/appeler/naampy) — Infer Sociodemographic Characteristics from Names Using Indian Electoral Rolls
+- [appeler/graphic_names](https://github.com/appeler/graphic_names) — Infer the gender of person with a particular first name using Google image search and Clarifai
+- [appeler/instate](https://github.com/appeler/instate) — instate: predict the state of residence from last name using the indian electoral rolls
+- [appeler/sound_names](https://github.com/appeler/sound_names) — Sound Names: Predict Race and Ethnicity Based on the Sequence of Sounds
 
 _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 
