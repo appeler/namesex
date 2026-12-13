@@ -39,8 +39,8 @@ after evaluation.
 - [appeler/namesexdata](https://github.com/appeler/namesexdata) — Data on international first names and sex of people with that name
 - [appeler/naampy](https://github.com/appeler/naampy) — Infer Sociodemographic Characteristics from Names Using Indian Electoral Rolls
 - [appeler/graphic_names](https://github.com/appeler/graphic_names) — Infer the gender of person with a particular first name using Google image search and Clarifai
-- [appeler/instate](https://github.com/appeler/instate) — instate: predict the state of residence from last name using the indian electoral rolls
-- [appeler/sound_names](https://github.com/appeler/sound_names) — Sound Names: Predict Race and Ethnicity Based on the Sequence of Sounds
+- [appeler/colornumber](https://github.com/appeler/colornumber) — Predict the distribution of race/ethnicity for a last name
+- [appeler/dime_race](https://github.com/appeler/dime_race) — Using ethnicolr to predict DIME
 
 _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 
