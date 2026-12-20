@@ -37,7 +37,7 @@ after evaluation.
 ## 🔗 Adjacent Repositories
 
 - [appeler/namesexdata](https://github.com/appeler/namesexdata) — Data on international first names and sex of people with that name
-- [appeler/naampy](https://github.com/appeler/naampy) — Infer Sociodemographic Characteristics from Names Using Indian Electoral Rolls
+- [appeler/naampy](https://github.com/appeler/naampy) — Estimate gender patterns in Indian first names from electoral rolls, with calibrated scores for aggregate research
 - [appeler/graphic_names](https://github.com/appeler/graphic_names) — Infer the gender of person with a particular first name using Google image search and Clarifai
 - [appeler/colornumber](https://github.com/appeler/colornumber) — Predict the distribution of race/ethnicity for a last name
 - [appeler/dime_race](https://github.com/appeler/dime_race) — Using ethnicolr to predict DIME
